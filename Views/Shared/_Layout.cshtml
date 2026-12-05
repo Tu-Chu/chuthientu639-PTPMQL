@@ -8,49 +8,46 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">DemoMVC</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Employees" asp-action="Index">AJAX CRUD</a>
-                        </li>
-                    </ul>
-                    <ul class="navbar-nav">
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item"><span class="nav-link">@User.Identity.Name</span></li>
-                            @if (User.IsInRole("Admin"))
-                            {
-                                <li class="nav-item"><span class="nav-link text-danger">Admin</span></li>
-                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Roles" asp-action="Index">Quản lý Role</a></li>
-                                <li class="nav-item"><a class="nav-link text-dark" asp-controller="Permissions" asp-action="Index">Phân quyền động</a></li>
-                            }
-                            <li class="nav-item">
-                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+        <nav class="navbar main-navbar" aria-label="Điều hướng chính">
+            <div class="container main-nav-container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">DemoMVC</a>
+
+                <div class="main-nav-links">
+                    <a class="main-nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    <a class="main-nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    <a class="main-nav-link" asp-controller="Employees" asp-action="Index">AJAX CRUD</a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <details class="nav-dropdown">
+                            <summary>Quản trị <span class="nav-caret" aria-hidden="true"></span></summary>
+                            <div class="nav-dropdown-panel">
+                                <a asp-controller="Roles" asp-action="Index">Quản lý Role</a>
+                                <a asp-controller="Permissions" asp-action="Index">Phân quyền động</a>
+                            </div>
+                        </details>
+                    }
+                </div>
+
+                <div class="main-nav-account">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <details class="nav-dropdown account-dropdown">
+                            <summary><span class="account-dot"></span>@User.Identity.Name <span class="nav-caret" aria-hidden="true"></span></summary>
+                            <div class="nav-dropdown-panel nav-dropdown-panel-right">
+                                <a asp-controller="Account" asp-action="ChangePassword">Đổi mật khẩu</a>
+                                <form asp-controller="Account" asp-action="Logout" method="post">
                                     @Html.AntiForgeryToken()
-                                    <button type="submit" class="nav-link btn btn-link text-dark">Đăng xuất</button>
+                                    <button type="submit">Đăng xuất</button>
                                 </form>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Đăng ký</a></li>
-                        }
-                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Account" asp-action="ChangePassword">Đổi mật khẩu</a></li>
-                    </ul>
+                            </div>
+                        </details>
+                    }
+                    else
+                    {
+                        <a class="main-nav-link" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                        <a class="main-nav-register" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                    }
                 </div>
             </div>
         </nav>

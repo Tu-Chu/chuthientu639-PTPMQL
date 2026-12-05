@@ -410,6 +410,7 @@ main.pb-3 {
 body {
   color: var(--app-ink);
   background: #f5f7f6;
+  font-family: "Aptos", "Segoe UI", sans-serif;
   margin-bottom: 0;
 }
 
@@ -438,6 +439,7 @@ body {
   font-size: 1.15rem;
   font-weight: 760;
   padding: .45rem .25rem;
+  text-decoration: none;
 }
 
 .main-navbar .navbar-brand::before {
@@ -474,6 +476,7 @@ body {
   color: #536669;
   font-size: .92rem;
   font-weight: 560;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -500,6 +503,7 @@ body {
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color .16s ease, color .16s ease;
 }
 
 .main-nav-register:hover { background: var(--app-accent-soft); color: #105e55; }
@@ -550,6 +554,12 @@ body {
 .nav-dropdown-panel form { margin: 0; }
 .account-dropdown > summary { max-width: 235px; overflow: hidden; text-overflow: ellipsis; }
 .account-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #59a28e; }
+.main-navbar a:focus-visible,
+.main-navbar summary:focus-visible,
+.main-navbar button:focus-visible {
+  outline: 2px solid #6aa99c;
+  outline-offset: 2px;
+}
 
 main.pb-3 { min-height: calc(100vh - 190px); }
 .footer { padding: .9rem 0; color: var(--app-muted) !important; }
